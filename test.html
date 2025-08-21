@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Study Plan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 20px;
+    }
+    #aiPlanOutput {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      white-space: pre-wrap; /* keep line breaks */
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>📅 Your Personalized AI Study Plan</h1>
+  <button id="generatePlanBtn">✨ Generate Plan</button>
+  <div id="aiPlanOutput">Click the button to generate your plan!</div>
+
+  <script>
+    document.getElementById("generatePlanBtn").addEventListener("click", async () => {
+      const responseBox = document.getElementById("aiPlanOutput");
+      responseBox.innerText = "⏳ Generating your plan...";
+
+      try {
+        const res = await fetch("http://localhost:3000/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            prompt: "Create a unique and appealing study plan."
+          })
+        });
+
+        const data = await res.json();
+        responseBox.innerHTML = "<strong>✅ Your AI Study Plan:</strong><br><br>" + data.response;
+      } catch (err) {
+        console.error(err);
+        responseBox.innerText = "❌ Could not connect to server.";
+      }
+    });
+  </script>
+</body>
+</html>

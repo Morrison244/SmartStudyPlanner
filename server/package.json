@@ -1,0 +1,24 @@
+{
+  "name": "study-planner-server",
+  "version": "1.0.0",
+  "description": "Backend server for Smart Study Planner using Ollama AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "study",
+    "planner",
+    "AI",
+    "ollama",
+    "express"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "is-online": "^11.0.0",
+    "node-fetch": "^2.6.7"
+  }
+}
