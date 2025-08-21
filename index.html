@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="plannercas.css">
+    <link rel="icon"  type="image/jpg" href="el9dSy885gUCHsH1ojnm--0--63c2e.jpg">
+
+</head>
+<script src="script.js"></script>
+
+<body>
+    <header class="top-bar">
+        <div class="logo-section">
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">
+  <img src="el9dSy885gUCHsH1ojnm--0--63c2e.jpg" alt="LOGO" width="45" height="45">
+</a>
+
+            <span class="title">StudySync</span>
+        </div>
+        <div class="time-section">
+            <span class="h" id="hour"></span>
+            <span class="m" id="min"></span>
+            <span class="s" id="sec"></span>
+        </div>
+         <button id="addTaskBtn" class="add-task-btn">+ Add Task</button>
+    </header>
+
+
+    <div class="task-form" id="taskForm">
+        <input type="text" id="taskName" placeholder="Enter task name">
+        <input type="date" id="taskDate">
+        <button id="saveTaskBtn">Add</button>
+        <button id="cancelTaskBtn">Cancel</button>
+    </div>
+
+    
+    <ul class="task-list" id="taskList"></ul>
+    <div class="planner-container">
+    <!-- Add New Item -->
+    <div class="add-item">
+        <h3>Add New Item</h3>
+        <input type="text" id="title" placeholder="Title">
+        
+        <label for="type">Type:</label>
+        <select id="type">
+            <option>Assignment</option>
+            <option>Exam</option>
+            <option>Reminder</option>
+        </select>
+        
+        <label for="deadline">Deadline:</label>
+        <input type="datetime-local" id="deadline">
+        
+        <textarea id="description" placeholder="Description"></textarea>
+        
+        <button onclick="addItem()">Add Item</button>
+    </div>
+
+    <!-- Schedule -->
+    <div class="schedule">
+        <h3>Your Schedule</h3>
+        <div class="filter-buttons">
+            <button onclick="filterTasks('all')">All</button>
+            <button onclick="filterTasks('urgent')">Urgent</button>
+            <button onclick="filterTasks('warning')">Warning</button>
+            <button onclick="filterTasks('normal')">Normal</button>
+        </div>
+        <div id="taskList"></div>
+    </div>
+
+    <!-- Set Alarm -->
+    <div class="set-alarm">
+        <h3>Set Alarm</h3>
+        <input type="time" id="alarmTime">
+        <button onclick="setAlarm()">Set Alarm</button>
+        <button onclick="clearAlarm()">Clear Alarm</button>
+        <p id="alarmStatus"></p>
+    </div>
+</div>
+<div id="progressContainer">
+  <div id="progressBar"></div>
+</div>
+<p id="progressText">0% Complete</p>
+
+<!-- Add this somewhere in <body> -->
+<div id="streakCounter">
+  🔥 <span id="streakNumber">0</span>
+</div>
+<div class="ai-controls">
+    <button id="quickPlanBtn">⚡ Generate Quick Plan</button>
+    <br><br>
+    <label>Subjects: </label>
+    <input type="text" id="subjects" placeholder="Math, Science, History">
+    <br><br>
+    <label>Hours: </label>
+    <input type="number" id="hours" placeholder="6">
+    <br><br>
+    <button id="customPlanBtn">🛠️ Generate Custom Plan</button>
+  </div>
+
+  <!-- =============================
+       📌 POPUP MODAL
+  ============================== -->
+  <div id="overlay"></div>
+  <div id="planModal" class="modal">
+    <button class="close-btn">❌</button>
+    <h2>📋 Study Plan</h2>
+    <div id="aiPlanOutput"></div>
+  </div>
+
+  <script src="planner.js"></script>
+
+
+    <script src="plannercas.js"></script>
+</body>
+</html>
